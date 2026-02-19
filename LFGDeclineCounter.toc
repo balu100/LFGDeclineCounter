@@ -1,0 +1,16 @@
+## Interface: 120000, 120001
+## Version: 1.0.0
+## Title LFG Decline Counter
+## Author: Bisse
+## SavedVariables: LFGDeclineCounterDB
+## SavedVariablesPerCharacter: LFGDeclineCounterCharacterDB
+## OptionalDeps: LibSharedMedia-3.0
+
+
+libs/LibStub/LibStub.lua
+libs/LibSharedMedia-3.0/LibSharedMedia-3.0.lua
+
+DB.lua
+Counter.lua
+Config.lua
+LFGDeclineCounter.lua
