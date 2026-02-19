@@ -81,4 +81,4 @@ You can adjust frame location, sizing, and text styling.
 * Use **account** totals to track long-term trends across your roster.
 
 ## Credits
-* Original Creator Bisse
+* Original Creator: **Bisse**
