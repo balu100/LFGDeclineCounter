@@ -1,0 +1,38 @@
+name: Lua checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: find . -name '*.lua' -not -path './libs/*' -print0 | xargs -0 -n1 luac5.1 -p
+      - run: lua5.1 tests/session.lua
+      - run: git archive --format=zip --prefix=LFGDeclineCounter/ -o LFGDeclineCounter.zip HEAD LFGDeclineCounter.toc LFGDeclineCounter.lua DB.lua Counter.lua Config.lua README.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LFGDeclineCounter-test-package
+          path: LFGDeclineCounter.zip
+  release-preview:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish v1.1.0 preview if not already released
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! grep -Fxq '## Version: 1.1.0' LFGDeclineCounter.toc; then
+            exit 0
+          fi
+          if gh release view v1.1.0 >/dev/null 2>&1; then
+            exit 0
+          fi
+          git archive --format=zip --prefix=LFGDeclineCounter/ -o LFGDeclineCounter-v1.1.0.zip HEAD LFGDeclineCounter.toc LFGDeclineCounter.lua DB.lua Counter.lua Config.lua README.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md
+          gh release create v1.1.0 LFGDeclineCounter-v1.1.0.zip --target "$GITHUB_SHA" --title "LFGDeclineCounter v1.1.0" --prerelease --notes "Fix persistent session expiry, cross-character settings, reset commands, application status handling and standalone font selection. Lua syntax and mock regression tests passed; live Retail validation pending. Please report bugs through GitHub Issues."

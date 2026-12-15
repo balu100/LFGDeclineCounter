@@ -2,12 +2,16 @@
 
 Track your **Looking For Group (LFG)** activity with clear counters for the current session, your current character, and your entire account.
 
+## Compatibility
+
+Targets WoW Retail 12.1.7 (Interface 120107). Live-client validation is pending. Extract the repository into `World of Warcraft/_retail_/Interface/AddOns/LFGDeclineCounter/` with the `.toc` file directly inside that folder.
+
 ## What it tracks
 
 LFG Decline Counter counts the following events:
 
 * **Applications**
-* **Declines**
+* **Declines** (including full groups and timeouts)
 * **Cancels**
 * **Delists**
 * **Invites**
@@ -28,7 +32,7 @@ You can also choose how sessions behave when switching characters:
 * **Per-character session**: switching characters starts a new session for the new character.
 * **Cross-character session**: switching characters continues the same session across characters.
 
-This also means the session **does not reset when reloading** (depending on your chosen session mode).
+Reloading normally preserves the session. Upgrading from the old uptime-based timer resets the session once; character and account totals are retained.
 
 ## Options
 
@@ -56,6 +60,8 @@ The options panel lets you control which counters and frames are shown, and how 
 * Button to reset account count
 
 ## UI customization
+
+The addon works without external libraries. Built-in fonts are available by default; fonts registered with an already loaded LibSharedMedia-3.0 are also available.
 
 You can adjust frame location, sizing, and text styling.
 
