@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (preview)
 
 - Target Retail 12.1.7.
 - Fix reset slash commands, persistent session expiry and cross-character preference.
