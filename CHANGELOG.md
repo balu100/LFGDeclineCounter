@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.1.0 (preview)
+## 1.1.1 — 2026-12-15
+
+- Declare compatibility with Retail 12.0.0, 12.0.1, 12.0.5, 12.0.7, 12.1.0, 12.1.5, 12.1.7 and 12.2.0 (PTR).
+- Record maintainer-reported client testing across the 12.0–12.2.0 range; later patches remain unverified.
+- No runtime Lua changes from 1.1.0.
+
+## 1.1.0
 
 - Target Retail 12.1.7.
 - Fix reset slash commands, persistent session expiry and cross-character preference.

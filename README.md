@@ -4,7 +4,7 @@ Track your **Looking For Group (LFG)** activity with clear counters for the curr
 
 ## Compatibility
 
-Targets WoW Retail 12.1.7 (Interface 120107). Live-client validation is pending. Extract the repository into `World of Warcraft/_retail_/Interface/AddOns/LFGDeclineCounter/` with the `.toc` file directly inside that folder.
+Maintainer-tested on WoW Retail 12.0.0–12.2.0 (including the 12.2.0 PTR). Later 12.x patches are expected to work if the relevant APIs remain compatible, but are not yet verified. Extract the repository into `World of Warcraft/_retail_/Interface/AddOns/LFGDeclineCounter/` with the `.toc` file directly inside that folder.
 
 ## What it tracks
 
