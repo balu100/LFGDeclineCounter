@@ -7,9 +7,6 @@
 ## OptionalDeps: LibSharedMedia-3.0
 
 
-libs/LibStub/LibStub.lua
-libs/LibSharedMedia-3.0/LibSharedMedia-3.0.lua
-
 DB.lua
 Counter.lua
 Config.lua

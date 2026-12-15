@@ -1,7 +1,21 @@
 local _, core = ...
 core.Config = {}
 
-local LSM = LibStub("LibSharedMedia-3.0")
+-- External SharedMedia is optional. Do not require another addon's embedded libraries.
+local function fontChoices()
+    local fonts = {
+        ["Friz Quadrata"] = [[Fonts\FRIZQT__.TTF]],
+        ["Arial Narrow"] = [[Fonts\ARIALN.TTF]],
+        ["Morpheus"] = [[Fonts\MORPHEUS.TTF]],
+        ["Skurri"] = [[Fonts\SKURRI.TTF]],
+    }
+    if STANDARD_TEXT_FONT then fonts["Client default"] = STANDARD_TEXT_FONT end
+    local lib = LibStub and LibStub("LibSharedMedia-3.0", true)
+    if lib then
+        for name, path in pairs(lib:HashTable("font")) do fonts[name] = path end
+    end
+    return fonts
+end
 
 local Config = core.Config
 local UIConfig
@@ -130,7 +144,7 @@ local function createFontSelecter(point, relativeFrame, relativePoint, xOffset, 
 
     UIDropDownMenu_Initialize(dropdown, function(self, level, _)
 		local info = UIDropDownMenu_CreateInfo()
-        for name, path in pairs(LSM.MediaTable.font) do
+        for name, path in pairs(fontChoices()) do
             fontLib[path] = name
             info.text = name
             info.value = path
@@ -148,7 +162,7 @@ local function createFontSelecter(point, relativeFrame, relativePoint, xOffset, 
 
 	end)
     UIDropDownMenu_SetSelectedValue(dropdown, defaultVal, defaultVal)
-    UIDropDownMenu_SetText(dropdown, fontLib[defaultVal])
+    UIDropDownMenu_SetText(dropdown, fontLib[defaultVal] or defaultVal)
     return dropdown
 end
 

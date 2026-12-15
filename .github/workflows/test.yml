@@ -10,3 +10,8 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y lua5.1
       - run: find . -name '*.lua' -not -path './libs/*' -print0 | xargs -0 -n1 luac5.1 -p
       - run: lua5.1 tests/session.lua
+      - run: git archive --format=zip --prefix=LFGDeclineCounter/ -o LFGDeclineCounter.zip HEAD LFGDeclineCounter.toc LFGDeclineCounter.lua DB.lua Counter.lua Config.lua README.md CHANGELOG.md LICENSE THIRD_PARTY_NOTICES.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LFGDeclineCounter-test-package
+          path: LFGDeclineCounter.zip

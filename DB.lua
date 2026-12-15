@@ -86,6 +86,16 @@ function DB:init()
 		}
 	end
 
+	-- Fill missing settings in older SavedVariables without discarding user preferences.
+	local defaults = {anchor="top left", orientation="right", xOffset=0, yOffset=2, padding=2, scale=1, font=STANDARD_TEXT_FONT or "Fonts\\FRIZQT__.TTF", textSize=12}
+	for key, value in pairs(defaults) do
+		if type(LFGDeclineCounterDB.options[key]) ~= type(value) then LFGDeclineCounterDB.options[key] = value end
+	end
+	for _, key in ipairs({"cancel", "delist", "invite", "accept"}) do
+		if LFGDeclineCounterDB.showCounters[key] == nil then LFGDeclineCounterDB.showCounters[key] = true end
+	end
+	if LFGDeclineCounterDB.accountLife.show == nil then LFGDeclineCounterDB.accountLife.show = true end
+	if LFGDeclineCounterCharacterDB.charLife.show == nil then LFGDeclineCounterCharacterDB.charLife.show = true end
 	-- Migrate legacy uptime timestamps and fill missing counters without losing totals.
 	local session = LFGDeclineCounterDB.session
 	if session.crossCharacter == nil then session.crossCharacter = true end

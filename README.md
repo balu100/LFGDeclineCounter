@@ -61,6 +61,8 @@ The options panel lets you control which counters and frames are shown, and how 
 
 ## UI customization
 
+The addon works without external libraries. Built-in fonts are available by default; fonts registered with an already loaded LibSharedMedia-3.0 are also available.
+
 You can adjust frame location, sizing, and text styling.
 
 * Anchor
