@@ -60,9 +60,10 @@ function core:init(event, ...)
 		core.Counter.initSession()
 		core.Counter.initCountFrames()
 	elseif event == "LFG_LIST_APPLICATION_STATUS_UPDATED" then
-		core.Counter.newCount(...)
+		local _, newStatus, oldStatus = ...
+		if core.DB.session then core.Counter:newCount(newStatus, oldStatus) end
 	elseif event == "PLAYER_LOGOUT" then
-		core.DB.exit()
+		if core.DB.session then core.DB.exit() end
 	end
 end
 

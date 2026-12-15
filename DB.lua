@@ -82,11 +82,23 @@ function DB:init()
 
 	if not LFGDeclineCounterDB.timer then
 		LFGDeclineCounterDB.timer = {
-			time = GetTime(),
-			expiration = GetTime() + 60 * 5 --5 min,
+			expiresAt = GetServerTime() + 300,
 		}
 	end
 
+	-- Migrate legacy uptime timestamps and fill missing counters without losing totals.
+	local session = LFGDeclineCounterDB.session
+	if session.crossCharacter == nil then session.crossCharacter = true end
+	for _, stats in ipairs({session, LFGDeclineCounterDB.accountLife, LFGDeclineCounterCharacterDB.charLife}) do
+		for _, key in ipairs({"applyCount", "declineCount", "cancelCount", "delistCount", "inviteCount", "acceptCount"}) do
+			if type(stats[key]) ~= "number" then stats[key] = 0 end
+		end
+	end
+	if type(LFGDeclineCounterDB.timer.expiresAt) ~= "number" then
+		LFGDeclineCounterDB.timer.expiresAt = 0
+	end
+	LFGDeclineCounterDB.timer.time = nil
+	LFGDeclineCounterDB.timer.expiration = nil
 	core.DB.options = LFGDeclineCounterDB.options
 	core.DB.accountLife = LFGDeclineCounterDB.accountLife
 	core.DB.charLife = LFGDeclineCounterCharacterDB.charLife
@@ -102,6 +114,6 @@ function DB:exit()
 	LFGDeclineCounterCharacterDB.charLife = core.DB.charLife
 	LFGDeclineCounterDB.showCounters = core.DB.showCounters
 	LFGDeclineCounterDB.session = core.DB.session
-	core.DB.timer.expiration = GetTime() + 60 * 5 --5 min
+	core.DB.timer.expiresAt = GetServerTime() + 300
 	LFGDeclineCounterDB.timer = core.DB.timer
 end

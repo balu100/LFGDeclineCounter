@@ -399,6 +399,9 @@ end
 -- Main function
 ----------------------------------
 
+Config.resetCharacterLife = resetCharacterLife
+Config.resetAccountLife = resetAccountLife
+
 function Config:CreateMenu()
     UIConfig = CreateFrame("Frame", "LFGDeclineCounterConfig", UIParent, "UIPanelDialogTemplate")
 	table.insert(UISpecialFrames, UIConfig:GetName())
@@ -450,7 +453,7 @@ function Config:CreateMenu()
     
     position.xSlider = createSlider("TOPLEFT", position.anchorOption, "TOPRIGHT", 10, 0, "Offset x", -1000, 1000, 1, 250, 15, core.DB.options.xOffset, moveX, "xSlider")
     position.ySlider = createSlider("TOP", position.xSlider, "BOTTOM", 0, -50, "Offset y", -1000, 1000, 1, 250, 15, core.DB.options.yOffset, moveY, "ySlider")
-    position.textSize = createSlider("TOPRIGHT", position.ySlider, "BOTTOMRIGHT", 0, -50, "Count text size", 1, 20, 1, 175, 15, 12, textSizeChanged, "textSize")
+    position.textSize = createSlider("TOPRIGHT", position.ySlider, "BOTTOMRIGHT", 0, -50, "Count text size", 1, 20, 1, 175, 15, core.DB.options.textSize, textSizeChanged, "textSize")
     position.scaleSlider = createSlider("TOPRIGHT", position.textSize, "BOTTOMRIGHT", 0, -50, "Scale", 0.5, 2, 0.01, 175, 15, core.DB.options.scale, scaleFrames, "scaleSlider")
     
     UIConfig:Hide()

@@ -56,13 +56,14 @@ local frameOrientation = {
 ----------------------------------
 local function compareCharacterNames()
     local characterName = {UnitFullName("player")}
-    return core.DB.session.currentCharacter[1] == characterName[1] and core.DB.session.currentCharacter[2] == characterName[2]
+    local previous = core.DB.session.currentCharacter or {}
+    return previous[1] == characterName[1] and previous[2] == characterName[2]
 end
 
 function Counter:initSession()
-    core.DB.timer.time = GetTime()
-    if (core.DB.timer.expiration < core.DB.timer.time) or (not (compareCharacterNames()) and not (core.DB.session.crossCharacter)) then
+    if core.DB.timer.expiresAt <= GetServerTime() or (not compareCharacterNames() and not core.DB.session.crossCharacter) then
         core.DB.session = {
+            crossCharacter = core.DB.session.crossCharacter,
             applyCount = 0,
             declineCount = 0,
             cancelCount = 0,
@@ -405,7 +406,8 @@ end
 -- Count function
 ----------------------------------
 
-function Counter:newCount(newStatus)
+function Counter:newCount(newStatus, oldStatus)
+    if (issecretvalue and (issecretvalue(newStatus) or issecretvalue(oldStatus))) or newStatus == oldStatus then return end
     if (newStatus == "applied") then
         core.DB.session.applyCount = core.DB.session.applyCount + 1
         core.DB.charLife.applyCount = core.DB.charLife.applyCount  + 1
@@ -488,7 +490,7 @@ function Counter:createCharacterFrame()
 end
 
 function Counter:createAccFrame()
-    accFrame = CreateFrame("Frame", "CharCountFrame", PVEFrame)
+    accFrame = CreateFrame("Frame", "AccountCountFrame", PVEFrame)
     accFrame:ClearAllPoints()
     accFrame:SetSize(COUNT_FRAME_WIDTH * core.DB.options.scale, COUNT_FRAME_HEIGHT * core.DB.options.scale)
     Counter:checkAccountAnchor()
@@ -507,5 +509,5 @@ function Counter:createAccFrame()
     
     accFrame:SetShown(core.DB.accountLife.show)
     
-    return charFrame
+    return accFrame
 end
