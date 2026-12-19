@@ -1,90 +1,44 @@
 # LFG Decline Counter
 
-Track your **Looking For Group (LFG)** activity with clear counters for the current session, your current character, and your entire account.
+**See what happens to your WoW Retail group applications.** The addon tracks your current session, your character, and your whole account separately.
 
-## Compatibility
+[Install from CurseForge](https://www.curseforge.com/wow/addons/lfg-decline-counter-continued) · [Download a release](https://github.com/balu100/LFGDeclineCounter/releases/latest) · [Changelog](CHANGELOG.md)
 
-Maintainer-tested on WoW Retail 12.0.0–12.2.0 (including the 12.2.0 PTR). Later 12.x patches are expected to work if the relevant APIs remain compatible, but are not yet verified. Extract the repository into `World of Warcraft/_retail_/Interface/AddOns/LFGDeclineCounter/` with the `.toc` file directly inside that folder.
+## Quick start
 
-## What it tracks
+1. Install through CurseForge, or extract the release ZIP into `World of Warcraft/_retail_/Interface/AddOns/`. The result should be `AddOns/LFGDeclineCounter/LFGDeclineCounter.toc`.
+2. Log in and run **`/dc options`** to choose which counters to show and adjust the frames.
 
-LFG Decline Counter counts the following events:
+**Compatibility:** Maintainer-tested on Retail 12.0.0–12.2.0, including the 12.2.0 PTR. Later patches are not verified. No external libraries are required.
 
-* **Applications**
-* **Declines** (including full groups and timeouts)
-* **Cancels**
-* **Delists**
-* **Invites**
-* **Accepts**
+## What gets counted
 
-Counts are available for:
+| Event | What shows up |
+| --- | --- |
+| Applications | Applications you submit |
+| Declines | Declines, full groups, and timeouts |
+| Cancels and delists | Canceled applications and delisted groups |
+| Invites and accepts | Invitations received and accepted |
 
-* **Current session**
-* **Total for the currently logged-in character**
-* **Total across all characters on your account**
+Character and account totals persist. **Cross character session** is on by default, so switching characters continues the same session. Turn it off to start a fresh session when switching characters. Being logged out on all characters for at least five minutes starts a new session. Reloading the UI normally keeps it.
 
-## Session behavior
+## Make it yours
 
-A **session** is refreshed when you have not been logged in on *any* character for **5 minutes**.
+- Show or hide the character and account frames, as well as the cancel, delist, invite, and accept counters.
+- Set the anchor, orientation, offsets, font, text size, padding, and scale.
+- Built-in fonts work out of the box. Fonts from LibSharedMedia are offered if it is already loaded.
 
-You can also choose how sessions behave when switching characters:
+| Command | Action |
+| --- | --- |
+| `/dc` | Show available commands |
+| `/dc options` | Open settings |
+| `/dc rc` | Reset current character totals |
+| `/dc ra` | Reset account totals |
 
-* **Per-character session**: switching characters starts a new session for the new character.
-* **Cross-character session**: switching characters continues the same session across characters.
+Only run a reset if you intend to clear those totals. Upgrading from a build that used the old session timer resets the session once, not the character or account totals.
 
-Reloading normally preserves the session. Upgrading from the old uptime-based timer resets the session once; character and account totals are retained.
+## Source and credits
 
-## Options
+[`Counter.lua`](Counter.lua) handles counts, [`DB.lua`](DB.lua) stores totals and session state, and [`Config.lua`](Config.lua) defines the options. Version 1.1.2 fixes decimal scale editing, including values such as `1.15`.
 
-The options panel lets you control which counters and frames are shown, and how the UI looks.
-
-### Counter display
-
-* Show cancel count
-* Show delist count
-* Show invite count
-* Show accept count
-
-### Frames
-
-* Show character frame
-* Show account frame
-
-### Session mode
-
-* Cross character session
-
-### Reset actions
-
-* Button to reset character count
-* Button to reset account count
-
-## UI customization
-
-The addon works without external libraries. Built-in fonts are available by default; fonts registered with an already loaded LibSharedMedia-3.0 are also available.
-
-You can adjust frame location, sizing, and text styling.
-
-* Anchor
-* Orientation
-* X offset
-* Y offset
-* Font
-* Text size
-* Padding
-* Scaling
-
-## Slash commands
-
-* `/dc` — prints all slash commands in chat
-* `/dc options` — open the options panel
-* `/dc rc` — reset character count
-* `/dc ra` — reset account count
-
-## Notes
-
-* Use **character** totals to compare how often you get invites/declines on specific alts.
-* Use **account** totals to track long-term trends across your roster.
-
-## Credits
-* Original Creator: **Bisse**
+Original addon by **Bisse**. See the [GPL-3.0 license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
