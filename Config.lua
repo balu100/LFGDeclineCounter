@@ -166,6 +166,13 @@ local function createFontSelecter(point, relativeFrame, relativePoint, xOffset, 
     return dropdown
 end
 
+-- A scale value such as 1.15 / 0.01 can be just below an integer.
+-- Round to the nearest step instead of flooring a valid selection twice.
+local function sliderValue(slider)
+    local step = slider:GetValueStep()
+    return math.floor(slider:GetValue() / step + 0.5) * step
+end
+
 local function createSlider(point, relativeFrame, relativePoint, xOffset, yOffset, title, minVal, maxVal, valStep, width, height, initval, func, name)
     local slider = CreateFrame("Slider", name, relativeFrame, "OptionsSliderTemplate")
     local editbox = CreateFrame("EditBox", nil, slider, "InputBoxTemplate")
@@ -192,22 +199,20 @@ local function createSlider(point, relativeFrame, relativePoint, xOffset, yOffse
     editbox:SetText(slider:GetValue())
     editbox:SetAutoFocus(false)
 
-    slider:SetScript("OnValueChanged", function(self,value)
-        local val = floor(value/valStep) * valStep
-        self.editbox:SetText(val)
+    slider:SetScript("OnValueChanged", function(self)
+        -- Do not overwrite partially typed text (e.g. "1.") while editing.
+        if not editbox:HasFocus() then editbox:SetText(sliderValue(self)) end
     end)
-    editbox:SetScript("OnTextChanged", function(self)
-        local val = self:GetText()
-        if tonumber(val) then
-            self:GetParent():SetValue(val)
-        end
+    editbox:SetScript("OnTextChanged", function(self, userInput)
+        -- SetText from the slider is a display update, not another user input.
+        local value = userInput and tonumber(self:GetText())
+        if value then slider:SetValue(value) end
+    end)
+    editbox:HookScript("OnEditFocusLost", function(self)
+        self:SetText(sliderValue(slider))
     end)
     editbox:SetScript("OnEnterPressed", function(self)
-        local val = self:GetText()
-        if tonumber(val) then
-            self:GetParent():SetValue(val)
-            self:ClearFocus()
-        end
+        self:ClearFocus()
     end)
     slider:HookScript("OnValueChanged", func)
 
@@ -296,7 +301,7 @@ end
 
 
 local function textSizeChanged(self)
-    core.DB.options.textSize = floor(self:GetValue() / self:GetValueStep()) * self:GetValueStep()
+    core.DB.options.textSize = sliderValue(self)
     core.Counter.updateTextFontSize()
 end
 
@@ -344,22 +349,22 @@ local function changeOrientation(orientationPosition)
 end
 
 local function changePad(self)
-    core.DB.options.padding = floor(self:GetValue() / self:GetValueStep()) * self:GetValueStep()
+    core.DB.options.padding = sliderValue(self)
     core.Counter.setPadding()
 end
 
 local function moveX(self)
-    core.DB.options.xOffset = floor(self:GetValue() / self:GetValueStep()) * self:GetValueStep()
+    core.DB.options.xOffset = sliderValue(self)
     core.Counter.setOffset()
 end
 
 local function moveY(self)
-    core.DB.options.yOffset = floor(self:GetValue() / self:GetValueStep()) * self:GetValueStep()
+    core.DB.options.yOffset = sliderValue(self)
     core.Counter.setOffset()
 end
 
 local function scaleFrames(self)
-    core.DB.options.scale = floor(self:GetValue() / self:GetValueStep()) * self:GetValueStep()
+    core.DB.options.scale = sliderValue(self)
     core.Counter.Setscaling()
 end
 ----------------------------------

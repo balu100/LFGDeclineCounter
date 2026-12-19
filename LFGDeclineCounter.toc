@@ -1,5 +1,5 @@
 ## Interface: 120000, 120001, 120005, 120007, 120100, 120105, 120107, 120200
-## Version: 1.1.1
+## Version: 1.1.2
 ## Title: LFG Decline Counter
 ## Author: Bisse
 ## SavedVariables: LFGDeclineCounterDB

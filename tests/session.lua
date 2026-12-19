@@ -27,3 +27,6 @@ core.DB.init()
 core.Counter.initSession()
 assert(core.DB.session.applyCount == 0 and core.DB.session.crossCharacter == false)
 print("Session tests passed")
+
+-- Keep the existing CI entry point; run the independent UI/event harness too.
+dofile("tests/interface.lua")
